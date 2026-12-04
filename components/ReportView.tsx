@@ -64,19 +64,22 @@ export default function ReportView({ slug, name, initial, live }: { slug: string
   const runAll = useCallback(async (force = false) => {
     setFatal(null);
     const r = report;
-    if (force || !r?.profile) { if (!(await call("profile")) && !force) { /* keep going with name only */ } }
+    // A new profile brings the domain and Facebook page, so ads are re-pulled with them.
+    let newProfile = false;
+    if (force || !r?.profile || r?.errors?.profile) newProfile = await call("profile");
+    const redo = (k: "meta" | "google") => force || newProfile || !r?.[k] || !!r?.errors?.[k];
     const jobs: Promise<boolean>[] = [];
-    if (force || !r?.meta) jobs.push(call("meta"));
-    if (force || !r?.google) jobs.push(call("google"));
+    if (redo("meta")) jobs.push(call("meta"));
+    if (redo("google")) jobs.push(call("google"));
     await Promise.all(jobs);
     const fresh = await fetch(`/api/report/${slug}`).then((x) => (x.ok ? x.json() : null)).catch(() => null);
     if (fresh) setReport(fresh);
-    if (force || !r?.teardown) await call("teardown");
+    if (force || newProfile || jobs.length || !r?.teardown || r?.errors?.teardown) await call("teardown");
   }, [report, call, slug]);
 
   useEffect(() => {
     if (started.current || !live) return;
-    const complete = initial?.profile && initial?.meta && initial?.google && initial?.teardown;
+    const complete = initial?.profile && initial?.meta && initial?.google && initial?.teardown && !Object.keys(initial?.errors ?? {}).length;
     if (!complete) { started.current = true; runAll(false); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

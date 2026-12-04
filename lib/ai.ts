@@ -34,7 +34,6 @@ export async function askAI(opts: AskOpts): Promise<string> {
 async function askGemini(opts: AskOpts): Promise<string> {
   const key = process.env.GEMINI_API_KEY!;
   const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
   const body: any = {
     systemInstruction: { parts: [{ text: opts.system }] },
     contents: [{ role: "user", parts: [{ text: opts.prompt }] }],
@@ -42,11 +41,21 @@ async function askGemini(opts: AskOpts): Promise<string> {
   };
   if (opts.webSearch && process.env.GEMINI_GROUNDING === "1") body.tools = [{ google_search: {} }];
 
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-goog-api-key": key },
-    body: JSON.stringify(body),
-  });
+  // Free-tier models often return 503 "high demand"; retry with backoff, then a sibling model.
+  const models = [model, ...(process.env.GEMINI_MODEL ? [] : ["gemini-3.5-flash"])];
+  let res: Response | null = null;
+  outer: for (const m of models) {
+    for (const wait of [0, 3000, 8000]) {
+      if (wait) await new Promise((r) => setTimeout(r, wait));
+      res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify(body),
+      });
+      if (res.status !== 503 && res.status !== 500) break outer;
+    }
+  }
+  if (!res) throw new Error("Gemini: no response");
   if (!res.ok) {
     const t = (await res.text()).slice(0, 300);
     if (res.status === 429) throw new Error("Gemini free-tier limit reached for today. Try again tomorrow or add a paid key. " + t);
