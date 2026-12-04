@@ -74,3 +74,16 @@ export async function listRecent(n = 12): Promise<{ slug: string; name: string; 
   const { data } = await c.from("reports").select("slug,name,updated_at").order("updated_at", { ascending: false }).limit(n);
   return (data ?? []).map((d: any) => ({ slug: d.slug, name: d.name, updatedAt: d.updated_at }));
 }
+
+export async function storeStatus(): Promise<{ kind: string; ok: boolean; detail?: string }> {
+  const c = db();
+  if (!c) return { kind: "memory", ok: false, detail: `SUPABASE_URL ${process.env.SUPABASE_URL ? "set" : "missing"}, SUPABASE_SERVICE_ROLE_KEY ${process.env.SUPABASE_SERVICE_ROLE_KEY ? "set" : "missing"}` };
+  try {
+    await ensureTable();
+    const { count, error } = await c.from("reports").select("slug", { count: "exact", head: true });
+    if (error) return { kind: "supabase", ok: false, detail: error.message };
+    return { kind: "supabase", ok: true, detail: `${count ?? 0} reports` };
+  } catch (e: any) {
+    return { kind: "supabase", ok: false, detail: String(e?.message ?? e).slice(0, 200) };
+  }
+}
