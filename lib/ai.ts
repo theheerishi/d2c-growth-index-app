@@ -26,19 +26,21 @@ export async function askAI(opts: AskOpts): Promise<string> {
 
 /**
  * Gemini generateContent with optional Grounding with Google Search.
- * Default model is gemini-2.5-flash-lite because Gemini 3.x models do not offer
- * search grounding on the free tier. Override with GEMINI_MODEL.
+ * Default model is gemini-3.5-flash-lite (2.5 is closed to new users). Gemini 3.x
+ * has no search grounding on the free tier, so callers on Gemini pass search
+ * results in the prompt instead (see lib/search.ts). Override with GEMINI_MODEL;
+ * set GEMINI_GROUNDING=1 on a paid key to turn Google grounding back on.
  */
 async function askGemini(opts: AskOpts): Promise<string> {
   const key = process.env.GEMINI_API_KEY!;
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash-lite";
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
   const body: any = {
     systemInstruction: { parts: [{ text: opts.system }] },
     contents: [{ role: "user", parts: [{ text: opts.prompt }] }],
     generationConfig: { maxOutputTokens: opts.maxTokens ?? 4000, temperature: 0.2 },
   };
-  if (opts.webSearch) body.tools = [{ google_search: {} }];
+  if (opts.webSearch && process.env.GEMINI_GROUNDING === "1") body.tools = [{ google_search: {} }];
 
   const res = await fetch(url, {
     method: "POST",

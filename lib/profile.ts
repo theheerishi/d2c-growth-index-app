@@ -1,4 +1,5 @@
-import { askAI } from "./ai";
+import { askAI, aiProvider } from "./ai";
+import { searchBlock } from "./search";
 import { extractJson, extractGrounding } from "./util";
 import type { Profile } from "./types";
 
@@ -29,7 +30,23 @@ Return only this JSON inside <json></json> tags:
 "competitors":[{"name":string,"why":string|null}],
 "sources":[{"title":string,"url":string}]}`;
 
-  const text = await askAI({ system: SYSTEM, prompt, webSearch: 10, maxTokens: 6000 });
+  let full = prompt;
+  // Free Gemini has no built-in search: hand it Google results to work from.
+  if (aiProvider() === "gemini" && process.env.GEMINI_GROUNDING !== "1") {
+    const { text: block } = await searchBlock([
+      `${name} brand India founders funding raised`,
+      `${name} revenue FY25 loss advertising expenses`,
+      `${name} official website instagram`,
+      `${name} brand competitors India`,
+    ]);
+    if (!block) throw new Error("No search results to research from (check SERPAPI_KEY).");
+    full = `${prompt}
+
+Use ONLY these Google search results as evidence. Every source URL you return must come from this list. If they do not state a fact, use null.
+
+${block}`;
+  }
+  const text = await askAI({ system: SYSTEM, prompt: full, webSearch: 10, maxTokens: 6000 });
   const j = extractJson(text);
   return {
     name: j.name || name,

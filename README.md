@@ -49,5 +49,5 @@ npm run dev
 
 ## Free mode and hand-checked reports
 
-- **Gemini instead of Claude.** Leave `ANTHROPIC_API_KEY` empty and set `GEMINI_API_KEY`. The app uses `gemini-2.5-flash-lite` with Grounding with Google Search, which the Gemini free tier allows (Gemini 3.x models do not get search grounding on the free tier). Expect roughly 10 brand reports a day on the free tier. If you show grounded results publicly, check Google's display requirements for Search grounding.
+- **Gemini instead of Claude.** Leave `ANTHROPIC_API_KEY` empty and set `GEMINI_API_KEY`. The app uses `gemini-3.5-flash-lite`. Gemini 3.x has no search grounding on the free tier, so the profile step runs four Google searches through SerpApi and gives Gemini the results to work from (about 8 SerpApi calls per report in total). On a paid Gemini key, set `GEMINI_GROUNDING=1` to use Google's own grounding instead.
 - **Hand-checked reports.** JSON files in `data/reports/`, registered in `data/reports/index.ts`. They load before the cache, are never overwritten by live research, and carry a "Hand-checked" tag.
