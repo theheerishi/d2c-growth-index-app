@@ -1,0 +1,533 @@
+{
+ "slug": "zouk",
+ "name": "Zouk",
+ "curated": "2026-12-04",
+ "updatedAt": "2026-12-04T07:30:00.000Z",
+ "profile": {
+  "name": "Zouk",
+  "domain": "zouk.co.in",
+  "facebookPage": "https://www.facebook.com/zoukonline",
+  "instagram": "@zoukonline",
+  "category": "Vegan leather bags, wallets and luggage",
+  "city": "Mumbai",
+  "founded": "2016",
+  "description": "D2C bags and accessories brand with Indian prints and 100% vegan, PETA-approved materials; office and travel bags are its core.",
+  "founders": [
+   {
+    "name": "Disha Singh",
+    "role": "Co-founder & CEO"
+   },
+   {
+    "name": "Pradeep Krishnakumar",
+    "role": "Co-founder & COO"
+   }
+  ],
+  "funding": [
+   {
+    "date": "2026-06",
+    "round": "Pre-Series C",
+    "amount": "~₹60 Cr",
+    "investors": [
+     "Stellaris Venture Partners",
+     "Aavishkaar Capital"
+    ],
+    "source": "https://india.entrepreneur.com/business-news/zouk-set-to-raise-pre-series-c-round-led-by-stellaris-aavishkaar-capital"
+   },
+   {
+    "date": "2024-10",
+    "round": "Series B",
+    "amount": "$10M",
+    "investors": [
+     "Aavishkaar Group",
+     "Stellaris Venture Partners",
+     "Titan Capital",
+     "Sharrp Ventures",
+     "JJ Family"
+    ],
+    "source": "https://entrepreneur.com/en-in/news-and-trends/zouk-secures-usd-10-mn-in-series-b-funding-led-by/481807"
+   },
+   {
+    "date": "2023-03",
+    "round": "Series A",
+    "amount": "$3M",
+    "investors": [],
+    "source": "https://www.womenentrepreneursreview.com/news/zouk-raises-inr-60-cr-in-pre-series-c-funding-round-nwid-8692.html"
+   },
+   {
+    "date": "2021-01",
+    "round": "Seed",
+    "amount": "Undisclosed",
+    "investors": [
+     "Titan Capital",
+     "Founders of Beardo",
+     "Founders of Mamaearth"
+    ],
+    "source": "https://www.entrepreneur.com/en-in/finance/zouk-raises-seed-funding-from-titan-capital-beardo-and/364238"
+   }
+  ],
+  "totalFunding": "~$14.5M before the 2026 pre-Series C (~₹60 Cr)",
+  "financials": [
+   {
+    "fy": "FY25",
+    "revenue": "₹127 Cr",
+    "adSpend": "₹56.3 Cr",
+    "netResult": "−₹19.6 Cr",
+    "source": "https://startuppedia.in/trending/startup-news/founded-by-iim-ahmedabad-alumni-couple-d2c-accessories-brand-zouk-climbs-62-to-rs-127-crore-revenue-in-fy25-loss-widens-to-rs-196-crore-11157599"
+   },
+   {
+    "fy": "FY24",
+    "revenue": "₹78 Cr",
+    "adSpend": "₹24.5 Cr",
+    "netResult": "−₹3.6 Cr",
+    "source": "https://startuppedia.in/trending/startup-news/founded-by-iim-ahmedabad-alumni-couple-d2c-accessories-brand-zouk-climbs-62-to-rs-127-crore-revenue-in-fy25-loss-widens-to-rs-196-crore-11157599"
+   }
+  ],
+  "competitors": [
+   {
+    "name": "Theater",
+    "why": "Design-led bags and accessories, creator-heavy Meta"
+   },
+   {
+    "name": "Miraggio",
+    "why": "Women's handbags at a similar price"
+   },
+   {
+    "name": "Caprese",
+    "why": "Mass-premium women's handbags"
+   },
+   {
+    "name": "Lavie",
+    "why": "Women's handbags, strong on marketplaces"
+   },
+   {
+    "name": "Mokobara",
+    "why": "D2C luggage and travel bags"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Zouk FY25 results (RoC), Startuppedia",
+    "url": "https://startuppedia.in/trending/startup-news/founded-by-iim-ahmedabad-alumni-couple-d2c-accessories-brand-zouk-climbs-62-to-rs-127-crore-revenue-in-fy25-loss-widens-to-rs-196-crore-11157599"
+   },
+   {
+    "title": "Zouk financials, Inc42",
+    "url": "https://inc42.com/company/zouk/financials/"
+   },
+   {
+    "title": "Zouk pre-Series C, Entrepreneur India",
+    "url": "https://india.entrepreneur.com/business-news/zouk-set-to-raise-pre-series-c-round-led-by-stellaris-aavishkaar-capital"
+   },
+   {
+    "title": "Zouk Series B, Entrepreneur India",
+    "url": "https://entrepreneur.com/en-in/news-and-trends/zouk-secures-usd-10-mn-in-series-b-funding-led-by/481807"
+   },
+   {
+    "title": "Meta Ad Library: Zouk",
+    "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&view_all_page_id=446431062211710&search_type=page&media_type=all"
+   },
+   {
+    "title": "Google Ads Transparency Center: zouk.co.in",
+    "url": "https://adstransparency.google.com/?region=IN&domain=zouk.co.in"
+   }
+  ]
+ },
+ "meta": {
+  "source": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&view_all_page_id=446431062211710&search_type=page&media_type=all",
+  "fetched": 650,
+  "sampled": 30,
+  "capped": false,
+  "videoPct": 40,
+  "carouselPct": 0,
+  "collabPct": 37,
+  "fresh30Pct": 10,
+  "oldest": "2026-06-18",
+  "destinations": [
+   {
+    "label": "Own website",
+    "count": 22
+   },
+   {
+    "label": "Creator's Instagram",
+    "count": 8
+   }
+  ],
+  "offers": [
+   {
+    "label": "No offer in copy",
+    "count": 22
+   },
+   {
+    "label": "Buy 1 Get 1",
+    "count": 7
+   },
+   {
+    "label": "Price drop",
+    "count": 1
+   }
+  ],
+  "ads": [
+   {
+    "id": "1724132115366800",
+    "page": "Zouk",
+    "text": "One for your everyday. One for your next look. Why choose when you can take home two for the price of one? Shop Zouk's Buy 1 Get 1.",
+    "cta": "Shop now",
+    "link": "https://www.zouk.co.in",
+    "destination": "Own website",
+    "format": "image",
+    "started": "2026-09-28",
+    "collab": false,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=1724132115366800"
+   },
+   {
+    "id": "1540953081376043",
+    "page": "nupur_0512 with Zouk",
+    "text": "A good work bag doesn't just carry your essentials, it makes your day easier. Organised compartments, easy access, and all-day comfort.",
+    "cta": "Shop now",
+    "link": "https://www.instagram.com",
+    "destination": "Social",
+    "format": "video",
+    "started": "2026-07-06",
+    "collab": true,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=1540953081376043"
+   },
+   {
+    "id": "1123112430132135",
+    "page": "Zouk",
+    "text": "Shop your favorite Zouk bag, stylish and versatile. Carry what matters to you. Grab your favorite now! 20 Lakh+ Happy Customers.",
+    "cta": "Shop now",
+    "link": "https://www.zouk.co.in",
+    "destination": "Own website",
+    "format": "image",
+    "started": "2026-10-23",
+    "collab": false,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=1123112430132135"
+   },
+   {
+    "id": "1371771361689159",
+    "page": "Zouk",
+    "text": "The kind of gift that makes shopping twice as exciting. Buy 1, get 1 FREE and take home a little extra to love.",
+    "cta": "Shop now",
+    "link": "https://www.zouk.co.in",
+    "destination": "Own website",
+    "format": "image",
+    "started": "2026-09-08",
+    "collab": false,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=1371771361689159"
+   },
+   {
+    "id": "1046754891730771",
+    "page": "Zouk",
+    "text": "Finding the perfect gift for your office bestie just got easier. Stylish, practical, and something she'll actually use every day.",
+    "cta": "Shop now",
+    "link": "https://www.zouk.co.in",
+    "destination": "Own website",
+    "format": "image",
+    "started": "2026-09-24",
+    "collab": false,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=1046754891730771"
+   },
+   {
+    "id": "1448246280769820",
+    "page": "Zouk",
+    "text": "Complete your festive look with Zouk bags that bring colour, character and style to every celebration.",
+    "cta": "Shop now",
+    "link": "https://www.zouk.co.in",
+    "destination": "Own website",
+    "format": "image",
+    "started": "2026-10-29",
+    "collab": false,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=1448246280769820"
+   },
+   {
+    "id": "2598639230633219",
+    "page": "Zouk",
+    "text": "The only thing you can't afford is to miss this deal. Buy 1 tote, get 1 free, only for Diwali.",
+    "cta": "Shop now",
+    "link": "https://www.zouk.co.in",
+    "destination": "Own website",
+    "format": "image",
+    "started": "2026-10-27",
+    "collab": false,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=2598639230633219"
+   },
+   {
+    "id": "1778750343360353",
+    "page": "also.dikshita with Zouk",
+    "text": "The only thing holding my life together right now. Grab yours on @zoukonline",
+    "cta": "Shop now",
+    "link": "https://www.instagram.com",
+    "destination": "Social",
+    "format": "video",
+    "started": "2026-10-06",
+    "collab": true,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=1778750343360353"
+   },
+   {
+    "id": "1063180236496913",
+    "page": "Zouk",
+    "text": "Shop your favorite Zouk bag, stylish and versatile. Carry what matters to you. Grab your favorite now!",
+    "cta": "Shop now",
+    "link": "https://www.zouk.co.in",
+    "destination": "Own website",
+    "format": "image",
+    "started": "2026-09-24",
+    "collab": false,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=1063180236496913"
+   },
+   {
+    "id": "1225554203109842",
+    "page": "Zouk",
+    "text": "Why settle for one when you can take home two? Get 2 totes with our Buy 1 Get 1 Free offer.",
+    "cta": "Shop now",
+    "link": "https://www.zouk.co.in",
+    "destination": "Own website",
+    "format": "image",
+    "started": "2026-09-23",
+    "collab": false,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=1225554203109842"
+   },
+   {
+    "id": "1640383411432345",
+    "page": "Wishilink engage pape with Zouk",
+    "text": "My work bag finally has its life together. @zoukonline. Corporate girlie, work bag essentials.",
+    "cta": "Shop now",
+    "link": "https://www.zouk.co.in",
+    "destination": "Own website",
+    "format": "video",
+    "started": "2026-08-17",
+    "collab": true,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=1640383411432345"
+   },
+   {
+    "id": "1373283847583950",
+    "page": "Zouk",
+    "text": "Say goodbye to the clutter. The Zouk Office Bag is built so there is no more digging for your things.",
+    "cta": "Shop now",
+    "link": "https://www.zouk.co.in",
+    "destination": "Own website",
+    "format": "image",
+    "started": "2026-08-17",
+    "collab": false,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=1373283847583950"
+   },
+   {
+    "id": "1105660982438960",
+    "page": "Zouk",
+    "text": "Discover bags that bring together style, functionality and prints that stand out. Find your next favourite.",
+    "cta": "Shop now",
+    "link": "https://www.zouk.co.in",
+    "destination": "Own website",
+    "format": "image",
+    "started": "2026-10-29",
+    "collab": false,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=1105660982438960"
+   },
+   {
+    "id": "3321200394914261",
+    "page": "Zouk",
+    "text": "This Rakhi, give your sister a gift she'll love carrying every day. Thoughtful, stylish, and made to last.",
+    "cta": "Shop now",
+    "link": "https://www.zouk.co.in",
+    "destination": "Own website",
+    "format": "image",
+    "started": "2026-09-29",
+    "collab": false,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=3321200394914261"
+   },
+   {
+    "id": "1635839798201943",
+    "page": "Zouk",
+    "text": "Your Diwali shopping cart deserves some EXTRA LOVE! Zouk's Sling BOGO offer is here.",
+    "cta": "Shop now",
+    "link": "https://www.zouk.co.in",
+    "destination": "Own website",
+    "format": "image",
+    "started": "2026-10-24",
+    "collab": false,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=1635839798201943"
+   },
+   {
+    "id": "1118506374322316",
+    "page": "Zouk",
+    "text": "Two Sling Bags for the price of one. More ways to style your everyday looks.",
+    "cta": "Shop now",
+    "link": "https://www.zouk.co.in",
+    "destination": "Own website",
+    "format": "image",
+    "started": "2026-10-27",
+    "collab": false,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=1118506374322316"
+   },
+   {
+    "id": "1634191505386755",
+    "page": "Zouk",
+    "text": "Your favourite Zouk bags are now available at prices worth checking twice.",
+    "cta": "Shop now",
+    "link": "https://www.zouk.co.in",
+    "destination": "Own website",
+    "format": "image",
+    "started": "2026-11-23",
+    "collab": false,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=1634191505386755"
+   },
+   {
+    "id": "29365661509724410",
+    "page": "Zouk",
+    "text": "Pack more. Stress less. Whether it's a weekend getaway or a quick business trip, this weekender has you covered.",
+    "cta": "Shop now",
+    "link": "https://www.zouk.co.in",
+    "destination": "Own website",
+    "format": "image",
+    "started": "2026-11-02",
+    "collab": false,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=29365661509724410"
+   },
+   {
+    "id": "1430348458664550",
+    "page": "sanskarisushiroll with Zouk",
+    "text": "Everyday style, elevated. Loving my new @zoukonline bag, the perfect blend of style and function.",
+    "cta": "Shop now",
+    "link": "https://www.instagram.com",
+    "destination": "Social",
+    "format": "video",
+    "started": "2026-11-02",
+    "collab": true,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=1430348458664550"
+   },
+   {
+    "id": "2217521385528722",
+    "page": "Wardrobeminimalist101 with Zouk",
+    "text": "Your Diwali outfit deserves the perfect finishing touch. Discover bags with statement prints.",
+    "cta": "Shop now",
+    "link": "https://www.zouk.co.in",
+    "destination": "Own website",
+    "format": "video",
+    "started": "2026-10-29",
+    "collab": true,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=2217521385528722"
+   },
+   {
+    "id": "944168638503516",
+    "page": "aassthagupta with Zouk",
+    "text": "Run to @zoukonline's website right now to get your hands on this bag!",
+    "cta": "Shop now",
+    "link": "https://www.instagram.com",
+    "destination": "Social",
+    "format": "video",
+    "started": "2026-10-28",
+    "collab": true,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=944168638503516"
+   },
+   {
+    "id": "1033292686252710",
+    "page": "Zouk",
+    "text": "Looks delicate. Handles the mess. And yes, it's super easy to clean.",
+    "cta": "Shop now",
+    "link": "https://www.zouk.co.in",
+    "destination": "Own website",
+    "format": "video",
+    "started": "2026-08-17",
+    "collab": false,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=1033292686252710"
+   },
+   {
+    "id": "1531111768784281",
+    "page": "Zouk",
+    "text": "Why settle for one when you can take home two? Get 2 totes with our Buy 1 Get 1 Free offer.",
+    "cta": "Shop now",
+    "link": "https://www.zouk.co.in",
+    "destination": "Own website",
+    "format": "image",
+    "started": "2026-09-28",
+    "collab": false,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=1531111768784281"
+   },
+   {
+    "id": "1418885213295721",
+    "page": "suryapoduval with Zouk",
+    "text": "Content days: camera, laptop, chargers, makeup, and everything else fits in my Zouk bag.",
+    "cta": "Shop now",
+    "link": "https://www.instagram.com",
+    "destination": "Social",
+    "format": "video",
+    "started": "2026-11-05",
+    "collab": true,
+    "variants": null,
+    "url": "https://www.facebook.com/ads/library/?id=1418885213295721"
+   }
+  ],
+  "libraryUrl": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&view_all_page_id=446431062211710&search_type=page&media_type=all"
+ },
+ "google": {
+  "query": "zouk.co.in",
+  "total": 400,
+  "text": 200,
+  "image": 200,
+  "video": 63,
+  "recent": [],
+  "transparencyUrl": "https://adstransparency.google.com/?region=IN&domain=zouk.co.in"
+ },
+ "teardown": {
+  "headline": "Zouk buys growth with offers, and its ad spend is growing faster than its revenue.",
+  "summary": "Zouk spent ₹56.3 Cr on ads and promotion in FY25, 44% of its ₹127 Cr revenue, and its loss grew to ₹19.6 Cr. It runs about 650 live Meta ads. Its top ads mix Buy 1 Get 1 offers, gifting and office-bag use cases, and creators carry over a third of them. Its Google footprint, about 400 ads, is twice Theater's.",
+  "findings": [
+   {
+    "title": "Spend is outrunning revenue",
+    "body": "Ad and promotion spend rose 2.3x in a year, from ₹24.5 Cr to ₹56.3 Cr, while revenue grew 62%. Zouk spent ₹1.17 for every rupee it earned in FY25, up from ₹1.05."
+   },
+   {
+    "title": "Offers do the selling",
+    "body": "7 of the top 30 ads lead with Buy 1 Get 1 on totes or slings, and most of the rest frame the bag as a gift for Rakhi, Diwali or an office friend."
+   },
+   {
+    "title": "Creator clicks go to Instagram",
+    "body": "Creators appear in 37% of the top 30 ads, but 8 of those ads send the click to Instagram rather than zouk.co.in, which adds a step before purchase."
+   },
+   {
+    "title": "The Diwali batch is still running",
+    "body": "Only 3 of the top 30 ads launched in the last 30 days, and several Diwali-only offers from late October are still among the most-shown ads in December."
+   }
+  ],
+  "tests": [
+   {
+    "title": "Point creator ads at product pages",
+    "body": "Run the creator videos as partnership ads that link straight to the product, and compare cost per purchase with the Instagram-linked versions."
+   },
+   {
+    "title": "A post-festive refresh",
+    "body": "Swap Diwali creative for wedding-season gifting, New Year work bags and the weekender for winter travel."
+   },
+   {
+    "title": "A non-discount hero against BOGO",
+    "body": "Test proof-led creative (20 lakh+ customers, easy-clean vegan leather) against Buy 1 Get 1 to see how much of the offer's lift is margin given away."
+   },
+   {
+    "title": "Put more behind video",
+    "body": "60% of the top ads are still static images. The easy-clean demo video is a format worth repeating across the office and travel ranges."
+   }
+  ]
+ }
+}
