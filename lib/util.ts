@@ -53,3 +53,7 @@ export function extractGrounding(text: string): { title: string; url: string }[]
   const m = text.match(/<grounding>([\s\S]*?)<\/grounding>/i);
   try { return m ? JSON.parse(m[1]) : []; } catch { return []; }
 }
+
+/** Swap characters the display fonts lack (non-breaking hyphens, odd spaces) for plain ones. */
+export const cleanText = (s: string): string =>
+  s.replace(/[\u2010\u2011\u2012]/g, "-").replace(/[\u00a0\u202f\u2007\u2009]/g, " ");

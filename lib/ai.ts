@@ -3,6 +3,7 @@
  * otherwise Gemini when GEMINI_API_KEY is set (free tier works: see README).
  */
 import { askClaude } from "./claude";
+import { cleanText } from "./util";
 
 export type AskOpts = {
   system: string;
@@ -19,8 +20,8 @@ export function aiProvider(): "claude" | "gemini" | null {
 
 export async function askAI(opts: AskOpts): Promise<string> {
   const p = aiProvider();
-  if (p === "claude") return askClaude(opts);
-  if (p === "gemini") return askGemini(opts);
+  if (p === "claude") return cleanText(await askClaude(opts));
+  if (p === "gemini") return cleanText(await askGemini(opts));
   throw new Error("No AI key set: add ANTHROPIC_API_KEY or GEMINI_API_KEY.");
 }
 

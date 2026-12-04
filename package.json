@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "test": "tsx tests/unit/ai.test.mts && tsx tests/unit/meta.test.ts && node tests/regression.mjs",
     "start": "next start"
   },
   "dependencies": {

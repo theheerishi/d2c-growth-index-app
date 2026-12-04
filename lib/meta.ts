@@ -16,7 +16,7 @@ const SOCIAL = /instagram\.com|facebook\.com|fb\.com|wa\.me|whatsapp|m\.me/i;
 
 const OFFER_RULES: [string, RegExp][] = [
   ["Discount (% / flat off)", /\b\d{1,2}\s?%\s?off\b|\bflat\s?(?:₹|rs\.?\s?)?\d+|\bup\s?to\s?\d{1,2}\s?%|\bdiscount/i],
-  ["Buy X get Y", /\bbuy\s?\d+\s?get\s?\d+|\bbogo\b|\bb1g1\b/i],
+  ["Buy X get Y", /\bbuy\s?(?:\d+|one|two)(?:\s+[a-z]+)?\s?,?\s?get\s?(?:\d+|one|two)|\bbogo\b|\bb\dg\d\b|\btwo for (?:the price of )?one\b/i],
   ["Bundle / combo", /\bcombo\b|\bbundle\b|\bany\s?\d+\s?(?:for|@)|\bpack of\s?\d+/i],
   ["Sale event", /\bsale\b|\beors\b|big billion|great indian/i],
   ["Free gift / shipping", /\bfree\s(?:gift|shipping|delivery)|\bfree\b.*\bwith\b/i],

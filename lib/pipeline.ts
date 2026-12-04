@@ -6,6 +6,10 @@ import { getReport, saveReport } from "./store";
 import { DEMO } from "./demo";
 import { aiProvider } from "./ai";
 import { getSeed } from "./seeds";
+import { cleanText } from "./util";
+
+// Reports saved before text cleaning existed are cleaned on the way out.
+const clean = (r: Report): Report => JSON.parse(cleanText(JSON.stringify(r)));
 import type { Report, Step } from "./types";
 
 export const isLive = () => aiProvider() !== null;
@@ -14,7 +18,7 @@ export async function loadReport(slug: string): Promise<Report | null> {
   const seed = getSeed(slug);
   if (seed) return seed;
   const r = await getReport(slug).catch(() => null);
-  if (r) return r;
+  if (r) return clean(r);
   if (!isLive() && slug === DEMO.slug) return DEMO;
   return null;
 }
