@@ -42,7 +42,14 @@ export const safeHref = (u: string | null | undefined) =>
 
 /** Pull a JSON object out of model text, preferring a <json> block. */
 export function extractJson(text: string): any {
+  text = text.replace(/<grounding>[\s\S]*?<\/grounding>/gi, "");
   const tagged = text.match(/<json>([\s\S]*?)<\/json>/i);
   const body = tagged ? tagged[1] : text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
   return JSON.parse(body.replace(/^```(?:json)?|```$/g, "").trim());
+}
+
+/** Pages a Gemini answer was grounded on (see lib/ai.ts), if any. */
+export function extractGrounding(text: string): { title: string; url: string }[] {
+  const m = text.match(/<grounding>([\s\S]*?)<\/grounding>/i);
+  try { return m ? JSON.parse(m[1]) : []; } catch { return []; }
 }

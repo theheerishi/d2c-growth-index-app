@@ -1,0 +1,65 @@
+/**
+ * One entry point for the AI steps. Uses Claude when ANTHROPIC_API_KEY is set,
+ * otherwise Gemini when GEMINI_API_KEY is set (free tier works: see README).
+ */
+import { askClaude } from "./claude";
+
+export type AskOpts = {
+  system: string;
+  prompt: string;
+  webSearch?: number; // max searches; 0/undefined = off
+  maxTokens?: number;
+};
+
+export function aiProvider(): "claude" | "gemini" | null {
+  if (process.env.ANTHROPIC_API_KEY) return "claude";
+  if (process.env.GEMINI_API_KEY) return "gemini";
+  return null;
+}
+
+export async function askAI(opts: AskOpts): Promise<string> {
+  const p = aiProvider();
+  if (p === "claude") return askClaude(opts);
+  if (p === "gemini") return askGemini(opts);
+  throw new Error("No AI key set: add ANTHROPIC_API_KEY or GEMINI_API_KEY.");
+}
+
+/**
+ * Gemini generateContent with optional Grounding with Google Search.
+ * Default model is gemini-2.5-flash-lite because Gemini 3.x models do not offer
+ * search grounding on the free tier. Override with GEMINI_MODEL.
+ */
+async function askGemini(opts: AskOpts): Promise<string> {
+  const key = process.env.GEMINI_API_KEY!;
+  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash-lite";
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+  const body: any = {
+    systemInstruction: { parts: [{ text: opts.system }] },
+    contents: [{ role: "user", parts: [{ text: opts.prompt }] }],
+    generationConfig: { maxOutputTokens: opts.maxTokens ?? 4000, temperature: 0.2 },
+  };
+  if (opts.webSearch) body.tools = [{ google_search: {} }];
+
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-goog-api-key": key },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    const t = (await res.text()).slice(0, 300);
+    if (res.status === 429) throw new Error("Gemini free-tier limit reached for today. Try again tomorrow or add a paid key. " + t);
+    throw new Error(`Gemini API ${res.status}: ${t}`);
+  }
+  const data = await res.json();
+  const cand = data.candidates?.[0];
+  const text = (cand?.content?.parts ?? []).map((p: any) => p.text ?? "").join("");
+  if (!text) throw new Error("Gemini returned no text (" + (cand?.finishReason ?? "no candidate") + ")");
+
+  // Append the pages Google grounded on, so the profile step can cite them.
+  const chunks = cand?.groundingMetadata?.groundingChunks ?? [];
+  const sources = chunks
+    .map((c: any) => c.web)
+    .filter((w: any) => w?.uri)
+    .map((w: any) => ({ title: w.title || w.uri, url: w.uri }));
+  return sources.length ? `${text}\n<grounding>${JSON.stringify(sources)}</grounding>` : text;
+}

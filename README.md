@@ -46,3 +46,8 @@ cp .env.example .env.local   # fill in keys, or leave empty for demo mode
 npm install
 npm run dev
 ```
+
+## Free mode and hand-checked reports
+
+- **Gemini instead of Claude.** Leave `ANTHROPIC_API_KEY` empty and set `GEMINI_API_KEY`. The app uses `gemini-2.5-flash-lite` with Grounding with Google Search, which the Gemini free tier allows (Gemini 3.x models do not get search grounding on the free tier). Expect roughly 10 brand reports a day on the free tier. If you show grounded results publicly, check Google's display requirements for Search grounding.
+- **Hand-checked reports.** JSON files in `data/reports/`, registered in `data/reports/index.ts`. They load before the cache, are never overwritten by live research, and carry a "Hand-checked" tag.

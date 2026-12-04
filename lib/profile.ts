@@ -1,5 +1,5 @@
-import { askClaude } from "./claude";
-import { extractJson } from "./util";
+import { askAI } from "./ai";
+import { extractJson, extractGrounding } from "./util";
 import type { Profile } from "./types";
 
 const SYSTEM = `You are a careful research analyst covering Indian D2C and consumer brands.
@@ -29,7 +29,7 @@ Return only this JSON inside <json></json> tags:
 "competitors":[{"name":string,"why":string|null}],
 "sources":[{"title":string,"url":string}]}`;
 
-  const text = await askClaude({ system: SYSTEM, prompt, webSearch: 10, maxTokens: 6000 });
+  const text = await askAI({ system: SYSTEM, prompt, webSearch: 10, maxTokens: 6000 });
   const j = extractJson(text);
   return {
     name: j.name || name,
@@ -45,6 +45,6 @@ Return only this JSON inside <json></json> tags:
     totalFunding: j.totalFunding ?? null,
     financials: Array.isArray(j.financials) ? j.financials : [],
     competitors: (Array.isArray(j.competitors) ? j.competitors : []).slice(0, 6),
-    sources: (Array.isArray(j.sources) ? j.sources : []).filter((s: any) => /^https?:\/\//.test(s?.url ?? "")).slice(0, 15),
+    sources: [...(Array.isArray(j.sources) ? j.sources : []), ...extractGrounding(text)].filter((s: any) => /^https?:\/\//.test(s?.url ?? "")).slice(0, 15),
   };
 }

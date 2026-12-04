@@ -92,7 +92,7 @@ export default function ReportView({ slug, name, initial, live }: { slug: string
     return (
       <header className="hero">
         <h1>{name}</h1>
-        <div className="banner">Demo mode: research for new brands switches on once the API keys are added. <Link href="/brand/theater?name=Theater">See the Theater demo report →</Link></div>
+        <div className="banner">We haven't covered this brand yet, and open search isn't switched on. <Link href="/">Browse the hand-checked reports →</Link></div>
       </header>
     );
   }
@@ -109,12 +109,13 @@ export default function ReportView({ slug, name, initial, live }: { slug: string
           {safeHref(p?.facebookPage) && <a href={p!.facebookPage!} target="_blank" rel="noopener">Facebook page</a>}
           {report?.updatedAt && <span>· Updated {fmtDate(report.updatedAt)}</span>}
           {report?.demo && <span className="tag hot">Demo data · 3 Dec 2026</span>}
+          {report?.curated && <span className="tag hot">Hand-checked · {fmtDate(report.curated)}</span>}
         </div>
         <div className="progress">
           {(Object.keys(LABEL) as Step[]).map((s) => (
             <span key={s} className={`pstep ${status[s]}`} title={report?.errors?.[s] ?? ""}><i className="d" />{LABEL[s]}</span>
           ))}
-          {live && !report?.demo && (
+          {live && !report?.demo && !report?.curated && (
             <button className="btn ghost" disabled={running} onClick={() => runAll(true)}>{running ? "Working…" : stale ? "Refresh (data is over a week old)" : "Refresh"}</button>
           )}
         </div>

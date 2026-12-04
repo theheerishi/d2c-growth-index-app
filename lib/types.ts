@@ -96,4 +96,5 @@ export type Report = {
   errors?: Partial<Record<Step, string>>;
   updatedAt?: string;
   demo?: boolean;
+  curated?: string; // date a person checked this report by hand
 };

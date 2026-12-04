@@ -4,12 +4,16 @@ import { fetchGoogle } from "./google";
 import { writeTeardown } from "./teardown";
 import { getReport, saveReport } from "./store";
 import { DEMO } from "./demo";
+import { aiProvider } from "./ai";
+import { getSeed } from "./seeds";
 import type { Report, Step } from "./types";
 
-export const isLive = () => !!process.env.ANTHROPIC_API_KEY;
+export const isLive = () => aiProvider() !== null;
 
 export async function loadReport(slug: string): Promise<Report | null> {
-  const r = await getReport(slug);
+  const seed = getSeed(slug);
+  if (seed) return seed;
+  const r = await getReport(slug).catch(() => null);
   if (r) return r;
   if (!isLive() && slug === DEMO.slug) return DEMO;
   return null;
@@ -21,6 +25,8 @@ export async function loadReport(slug: string): Promise<Report | null> {
  * order: profile, then meta and google together, then teardown.
  */
 export async function runStep(slug: string, name: string, step: Step): Promise<Report> {
+  const seed = getSeed(slug);
+  if (seed) return seed; // hand-checked reports are never overwritten
   if (!isLive()) {
     if (slug === DEMO.slug) return DEMO;
     throw new Error("Demo mode: add your API keys to research new brands.");

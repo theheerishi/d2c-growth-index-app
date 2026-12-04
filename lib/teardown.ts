@@ -1,4 +1,4 @@
-import { askClaude } from "./claude";
+import { askAI } from "./ai";
 import { extractJson } from "./util";
 import type { Report, Teardown } from "./types";
 
@@ -40,7 +40,7 @@ Write:
 - tests: 3-5 things a growth team could test next, each a short title and 1-2 sentences, framed as hypotheses.
 
 Return only JSON inside <json></json>: {"headline":string,"summary":string,"findings":[{"title":string,"body":string}],"tests":[{"title":string,"body":string}]}`;
-  const j = extractJson(await askClaude({ system: SYSTEM, prompt, maxTokens: 2500 }));
+  const j = extractJson(await askAI({ system: SYSTEM, prompt, maxTokens: 2500 }));
   return {
     headline: j.headline ?? "",
     summary: j.summary ?? "",
