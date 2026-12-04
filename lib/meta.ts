@@ -105,8 +105,17 @@ export async function fetchMeta(name: string, profile: Profile | undefined): Pro
   let ads = items.map((it) => normalise(it, profile?.domain ?? null)).filter(Boolean) as MetaAd[];
   // A keyword search returns many advertisers: keep the brand's main page.
   if (!fbPage && ads.length) {
-    const top = tally(ads.map((a) => a.page ?? "")).find((c) => c.label && c.label.toLowerCase().includes(name.toLowerCase().split(" ")[0]));
+    const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/^the /, "").trim();
+    const full = norm(name);
+    const word = full.split(" ").find((w) => w.length >= 3) ?? full;
+    const pages = tally(ads.map((a) => a.page ?? "")).filter((c) => c.label);
+    const top = pages.find((c) => norm(c.label).includes(full)) ?? pages.find((c) => norm(c.label).includes(word));
     if (top) ads = ads.filter((a) => a.page === top.label || a.collab);
+  }
+  // Without a known domain, the host the brand links to most is taken as its own site.
+  if (!profile?.domain && ads.length) {
+    const own = tally(ads.filter((a) => a.destination === "Other site").map((a) => hostOf(a.link) ?? "")).find((c) => c.label);
+    if (own && own.count >= ads.length * 0.3) ads = ads.map((a) => (a.destination === "Other site" && hostOf(a.link) === own.label ? { ...a, destination: "Own website" } : a));
   }
   const n = ads.length;
   const now = Date.now();
